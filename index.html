@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shifts Page</title>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Enable dark mode toggle via class
+    tailwind.config = {
+      darkMode: "class",
+    }
+  </script>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+
+  <!-- Layout -->
+  <div class="flex min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-60 bg-gray-800 text-gray-200 dark:bg-gray-950 flex flex-col justify-between">
+      <nav class="p-4 space-y-4">
+        <div class="flex items-center space-x-2 cursor-pointer hover:text-white">
+          <span>🏠</span><span>Dashboard</span>
+        </div>
+        <div class="flex items-center space-x-2 cursor-pointer hover:text-white">
+          <span>👥</span><span>Employees</span>
+        </div>
+        <div class="flex items-center space-x-2 cursor-pointer hover:text-white">
+          <span>📊</span><span>Reports</span>
+        </div>
+        <div class="flex items-center space-x-2 text-blue-400">
+          <span>📅</span><span>Shifts</span>
+        </div>
+      </nav>
+      <div class="p-4 border-t border-gray-700">
+        <button id="themeToggle" class="flex items-center space-x-2 p-2 bg-gray-700 rounded hover:bg-gray-600 w-full justify-center">
+          🌙 <span>Dark Mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-4">
+      
+      <!-- Top Filter Bar -->
+      <div class="flex flex-col space-y-2">
+        <div class="flex space-x-4 border-b pb-2">
+          <button class="px-3 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700">Shift View</button>
+          <button class="px-3 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700">Staff View</button>
+          <button class="px-3 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700">Status All</button>
+          <button class="px-3 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700">Advanced Filter</button>
+        </div>
+        <div class="flex space-x-2">
+          <span class="px-3 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700">Mon</span>
+          <span class="px-3 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700">Tue</span>
+          <span class="px-3 py-1 rounded bg-blue-500 text-white">Wed</span>
+          <span class="px-3 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700">Thu</span>
+          <span class="px-3 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700">Fri</span>
+          <span class="px-3 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700">Sat</span>
+          <span class="px-3 py-1 rounded hover:bg-gray-200 dark:hover:bg-gray-700">Sun</span>
+        </div>
+      </div>
+
+      <!-- Shift Table -->
+      <div class="mt-6 space-y-6">
+
+        <!-- Bar Staff -->
+        <div>
+          <h2 class="text-lg font-semibold mb-2">Bar Staff (2)</h2>
+          <div class="space-y-4">
+            <div class="p-4 border rounded bg-white dark:bg-gray-800">
+              <h3 class="font-medium mb-2">Carol</h3>
+              <div class="flex space-x-2">
+                <div class="p-3 rounded text-white w-40 bg-green-500">
+                  <div class="font-semibold">Mon</div>
+                  <div>10:00-14:00</div>
+                  <div>$50</div>
+                  <div class="text-sm">Assigned</div>
+                </div>
+                <div class="p-3 rounded text-white w-40 bg-red-500">
+                  <div class="font-semibold">Wed</div>
+                  <div>12:00-18:00</div>
+                  <div>$80</div>
+                  <div class="text-sm">Approved Leave</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 border rounded bg-white dark:bg-gray-800">
+              <h3 class="font-medium mb-2">John Smith</h3>
+              <div class="flex space-x-2">
+                <div class="p-3 rounded text-white w-40 bg-green-500">
+                  <div class="font-semibold">Tue</div>
+                  <div>08:00-16:00</div>
+                  <div>$100</div>
+                  <div class="text-sm">Assigned</div>
+                </div>
+                <div class="p-3 rounded text-white w-40 bg-yellow-500">
+                  <div class="font-semibold">Thu</div>
+                  <div>10:00-14:00</div>
+                  <div>$60</div>
+                  <div class="text-sm">Pending</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Janitors -->
+        <div>
+          <h2 class="text-lg font-semibold mb-2">Janitors (2)</h2>
+          <div class="space-y-4">
+            <div class="p-4 border rounded bg-white dark:bg-gray-800">
+              <h3 class="font-medium mb-2">Alex</h3>
+              <div class="flex space-x-2">
+                <div class="p-3 rounded text-white w-40 bg-green-500">
+                  <div class="font-semibold">Mon</div>
+                  <div>18:00-22:00</div>
+                  <div>$40</div>
+                  <div class="text-sm">Assigned</div>
+                </div>
+                <div class="p-3 rounded text-white w-40 bg-red-500">
+                  <div class="font-semibold">Sun</div>
+                  <div>08:00-12:00</div>
+                  <div>$35</div>
+                  <div class="text-sm">Approved Leave</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 border rounded bg-white dark:bg-gray-800">
+              <h3 class="font-medium mb-2">Maria</h3>
+              <div class="flex space-x-2">
+                <div class="p-3 rounded text-white w-40 bg-green-500">
+                  <div class="font-semibold">Tue</div>
+                  <div>16:00-22:00</div>
+                  <div>$70</div>
+                  <div class="text-sm">Assigned</div>
+                </div>
+                <div class="p-3 rounded text-white w-40 bg-yellow-500">
+                  <div class="font-semibold">Sat</div>
+                  <div>12:00-18:00</div>
+                  <div>$65</div>
+                  <div class="text-sm">Pending</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Floating Action Button -->
+      <button class="fixed bottom-6 right-6 w-14 h-14 bg-blue-600 text-white rounded-full shadow-lg text-2xl">+</button>
+
+    </main>
+  </div>
+
+  <!-- Dark/Light Theme Script -->
+  <script>
+    const btn = document.getElementById("themeToggle");
+    const html = document.documentElement;
+
+    btn.addEventListener("click", () => {
+      if (html.classList.contains("dark")) {
+        html.classList.remove("dark");
+        btn.innerHTML = "☀️ <span>Light Mode</span>";
+      } else {
+        html.classList.add("dark");
+        btn.innerHTML = "🌙 <span>Dark Mode</span>";
+      }
+    });
+  </script>
+
+</body>
+</html>
